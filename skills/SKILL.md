@@ -98,19 +98,28 @@ Before drawing, answer all six. If any answer is "I don't know," stop and decide
 
 ### 1.8 Compositional archetypes
 
-Most mobile screens are one of nine recognizable patterns. Name the pattern before drawing — it sets hierarchy, alignment, and where the CTA lives.
+Most mobile screens are one of nine recognizable patterns. Name the pattern before drawing — it sets hierarchy, alignment, and where the CTA lives. These are the same nine as the docs (`/docs/archetypes`) and the MCP server's `arlo_get_archetype`, which returns the full spec for each.
 
 | Archetype | Hero | Composition | Examples |
 | --- | --- | --- | --- |
-| **Question** | The question itself, set as a display title at top-left | Title → optional helper → single input/selector → CTA pinned bottom | An onboarding step, a single-field signup |
-| **Result / Success** | A confirmation glyph + one-line affirmation, vertically centered | Center stack, no chrome | A "You're all set" screen, a payment-sent toast |
-| **Stat / Hero number** | An oversized number with a one-line label | Top-aligned or centered hero, supporting list below, optional CTA | A "$0.00" balance, a "13 MIN" delay, a "0530" wake time |
-| **List** | The first row | Inset-grouped (iOS) or edge-to-edge (Android), 44pt min row, optional sticky search/header | A holdings list, an offers list, a friends list |
-| **Detail** | The named subject (avatar + name, hero card, or hero number) | Hero block → action row → metadata → secondary content | A wallet detail, an event detail |
-| **Sheet over content** | The sheet's title | Translucent or opaque sheet at a natural detent over a dimmed parent | An "Add flight" sheet, an event sheet over a dimmed backdrop |
-| **Composer** | The empty input | Input expands to fill, tools dock to bottom edge, send is the one accent | An ask box, a chat composer, a broadcast composer |
-| **Paywall** | One value claim + one price | Hero claim → 3–4 supporting bullets → primary CTA → tertiary "maybe later" | A Pro upsell |
-| **Dashboard** | Asymmetric — the most actionable card sits top-left | Top: status. Middle: 2–4 modules. Bottom: tab bar. **Never centered.** | A money dashboard, a wallets home |
+| **Question** | The question itself, set as a title | Title → one or two sentences → one primary action, plus a ghost or soft second choice | A payment confirmation, a permission prompt, a single-field step |
+| **Decision** | The title that names the choice | Title → two to six options as rows or cards with a Radio → one primary CTA that confirms the selection | Picking a plan, choosing a card |
+| **Status** | The status title and one line of context | Progress while the process runs → a single next action once it settles | Order tracking, upload progress, "Payment sent" |
+| **Feed** | The first row | Rows in time or ranked order, 44pt min row: title, secondary line, optional trailing value | A timeline, notifications, an activity log |
+| **Detail** | The named subject (avatar + name, hero card, or hero number) | Hero block → grouped facts, with primary actions at the end of the first group | A profile, a transaction receipt, a wallet |
+| **Creation** | The current step's question | One question per step: field → primary CTA that advances. Back is a ghost button or the nav bar | Checkout, a sign-up form, compose |
+| **Settings** | The first group | Short group label → List of rows, each with a label, optional value and one trailing control | App preferences, account |
+| **Onboarding** | One idea | Title → short body → one primary CTA. Permission prompts use the Question shape | Value props, account setup |
+| **Empty** | What is missing | Title → one sentence of context → one button that creates the first item or clears the filter | First launch, no results, error recovery |
+
+Some common screens are variations on these, not extra archetypes:
+
+- **Success** is a settled Status: a confirmation glyph and a one-line affirmation, vertically centered, no chrome.
+- **Paywall** is a Decision: one value claim → 3–4 supporting bullets → primary CTA → a quiet "maybe later".
+- **Hero number** is a Detail whose subject is the number: an oversized figure with a one-line label, supporting list below.
+- **Composer** is a one-step Creation: the input expands to fill, tools dock to the bottom edge, send is the one accent.
+- **Dashboard** combines Status, Detail and Feed modules: status on top, 2–4 modules in the middle, tab bar at the bottom, most actionable card top-left. **Never centered.**
+- **Sheet** is a way to present any archetype over a dimmed parent, not an archetype itself (§2.6).
 
 For each archetype, the hero/supporting/metadata layers from §1.1 are pre-decided. Use them.
 
@@ -382,7 +391,7 @@ Every component exposes a `style` / `className` / modifier slot that overrides c
 
 When the user asks for an Arlo UI screen, component, or block:
 
-1. **Pick the archetype.** From §1.8 — Question, Result, Stat, List, Detail, Sheet-over-content, Composer, Paywall, Dashboard. Name it before you draw it.
+1. **Pick the archetype.** From §1.8 — Question, Decision, Status, Feed, Detail, Creation, Settings, Onboarding, Empty. Name it before you draw it.
 2. **Run the Composition checklist.** All six items in §1.7.
 3. **Pull tokens.** From `references/tokens.md`. No hardcoded values.
 4. **Pick or compose primitives.** From the §3.5 vocabulary and `references/components.md`. If a primitive does not exist, propose it before inventing a one-off.
